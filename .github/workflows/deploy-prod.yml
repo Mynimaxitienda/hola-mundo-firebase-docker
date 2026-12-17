@@ -1,4 +1,3 @@
-# 1. Actualizar .github\workflows\deploy-prod.yml para no requerir package-lock.json
 name: Deploy Production to Firebase Hosting
 
 on:
@@ -46,9 +45,3 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
           projectId: holamundofiredocker
-'@ | Set-Content -Path .\.github\workflows\deploy-prod.yml -Encoding UTF8
-
-# 2. Subir el cambio (esto dispara el workflow automáticamente)
-git add .github/workflows/deploy-prod.yml
-git commit -m "fix: support npm install without package-lock in CI"
-git push
