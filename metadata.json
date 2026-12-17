@@ -1,0 +1,6 @@
+{
+  "name": "holamundofiredocker",
+  "description": "Aplicación web Hola Mundo en tiempo real conectada a Cloud Firestore, con arquitectura orientada a microservicios, Docker, Nginx y CI/CD en Firebase Hosting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

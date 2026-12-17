@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Colorimetría Nocturna Neón & Pastel (Midnight Indigo + Coral-Tangerine-Gold + Pastel Peach) */
+    --canvas-bg: #070816;
+    --surface-card: rgba(13, 17, 36, 0.8);
+    --surface-inset: #090d1f;
+    --neon-coral: #ff3e55;
+    --neon-tangerine: #ff7a2f;
+    --neon-gold: #ffb820;
+    --pastel-peach: #fdba74;
+    --pastel-butter: #fde68a;
+    --pastel-rose: #fda4af;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--canvas-bg);
+    color: #f8fafc;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Midnight Indigo Canvas with Warm Coral-Amber & Soft Indigo Ambient Glow */
+.neon-canvas {
+  background-color: #070816;
+  background-image:
+    radial-gradient(ellipse 72% 46% at 50% -8%, rgba(255, 112, 64, 0.13), transparent 68%),
+    radial-gradient(ellipse 52% 38% at 84% 18%, rgba(251, 191, 36, 0.08), transparent 64%),
+    radial-gradient(ellipse 60% 45% at 15% 65%, rgba(56, 75, 148, 0.14), transparent 70%);
+}
+
+.neon-glass {
+  background: rgba(13, 17, 36, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(253, 186, 116, 0.14);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.9),
+    0 0 36px -18px rgba(255, 122, 47, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.neon-glass-interactive {
+  background: rgba(13, 17, 36, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(253, 186, 116, 0.13);
+  transition:
+    transform 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.neon-glass-interactive:hover {
+  border-color: rgba(255, 140, 66, 0.42);
+  box-shadow: 0 0 30px -10px rgba(255, 122, 47, 0.28);
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 28px rgba(255, 140, 66, 0.22);
+}
+
+/* Primary Neon Gradient CTA: Coral-Rose -> Tangerine -> Warm Gold */
+.neon-btn-primary {
+  background: linear-gradient(90deg, #ff3e55 0%, #ff7a2f 52%, #ffb820 100%);
+  color: #090b16;
+  box-shadow: 0 0 28px -4px rgba(255, 110, 56, 0.56);
+  transition:
+    transform 160ms var(--ease-out-expo),
+    box-shadow 160ms var(--ease-out-expo),
+    filter 160ms var(--ease-out-expo);
+}
+
+.neon-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 36px -2px rgba(255, 140, 66, 0.78);
+  filter: brightness(1.06);
+}
+
+.neon-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Secondary Midnight Navy CTA with Warm Pastel Gold Accent */
+.neon-btn-secondary {
+  background: rgba(14, 21, 43, 0.92);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  box-shadow: 0 0 22px -10px rgba(251, 191, 36, 0.22);
+  transition:
+    transform 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo),
+    background-color 160ms var(--ease-out-expo),
+    box-shadow 160ms var(--ease-out-expo);
+}
+
+.neon-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(253, 186, 116, 0.55);
+  background: rgba(20, 29, 58, 0.96);
+  box-shadow: 0 0 26px -8px rgba(255, 140, 66, 0.34);
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-subtle-float {
+    animation: none;
+  }
+  .neon-glass-interactive,
+  .neon-btn-primary,
+  .neon-btn-secondary {
+    transition: none;
+  }
+}
